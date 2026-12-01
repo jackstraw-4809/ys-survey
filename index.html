@@ -259,6 +259,8 @@ const CONFIG = {
 };
 /* ========================================================================================== */
 
+const APP_VER = '2026-12-01 v3';
+window.addEventListener('error', ev => { const m = document.getElementById('mapmsg'); const t = '오류: ' + (ev.message || '') + ' (' + (ev.lineno || '') + ')'; console.error(t); const d = document.getElementById('diag'); if (d) d.textContent = t; });
 const DATA = JSON.parse(document.getElementById('DATA').textContent);
 const P = DATA.points, F = DATA.forms;
 const byId = Object.fromEntries(P.map(p => [p.id, p]));
@@ -499,7 +501,7 @@ function showView(v) {
   document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
   document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x.id === 'v-' + v));
   if (v === 'list') renderList(); if (v === 'dash') renderDash(); if (v === 'more') renderMore();
-  if (v === 'map' && MAP) setTimeout(() => naver.maps.Event.trigger(MAP, 'resize'), 50);
+  if (v === 'map' && MAP) setTimeout(() => { window.__fitMap && window.__fitMap(); naver.maps.Event.trigger(MAP, 'resize'); }, 50);
 }
 function renderAll() { renderChips(); drawMarkers(); if (curView === 'list') renderList(); if (curView === 'dash') renderDash(); if (SEL) openSheet(SEL, true); }
 function teamPts(t) { return P.filter(p => t === '전체' || p.team === t); }
@@ -581,6 +583,8 @@ function loadNaver() {
 function initMap() {
   MAP = new naver.maps.Map('map', {center: new naver.maps.LatLng(36.94, 127.69), zoom: 11, mapDataControl: false, scaleControl: true, logoControlOptions: {position: naver.maps.Position.TOP_RIGHT}, zoomControl: false});
   naver.maps.Event.addListener(MAP, 'click', () => closeSheet());
+  const fit = () => { const el = document.getElementById('map'), host = document.getElementById('v-map'); if (!el || !host || !MAP) return; const w = host.clientWidth, h = host.clientHeight; if (w && h && (el.clientHeight < 10 || el.clientWidth < 10)) { el.style.width = w + 'px'; el.style.height = h + 'px'; } if (w && h) { try { MAP.setSize(new naver.maps.Size(w, h)); } catch (e) { } } };
+  window.__fitMap = fit; [50, 400, 1500].forEach(t => setTimeout(fit, t)); addEventListener('resize', fit);
   drawMarkers(); fitTeam(); startGPS(); geocodeAll();
 }
 function fitTeam() {
@@ -1187,6 +1191,7 @@ function renderMore() {
     <div class="btns"><button class="btn" id="cTest">연결 테스트</button><button class="btn primary" id="cSave">저장 후 새로고침</button></div>
     <button class="btn block" style="margin-top:8px" id="cLink">설정 공유 링크 복사 (조사원에게 전달)</button>
     <p class="hint" id="cMsg"></p></div>
+  <div class="card"><h4>앱 정보</h4><p class="hint">버전 ${APP_VER} · 지도 ${MAP ? '로드됨' : '미로드'} · 지도영역 ${document.getElementById('map').clientWidth}×${document.getElementById('map').clientHeight} · 위치 확인 ${Object.keys(COORD).filter(k => k !== '_PLAN').length}/${P.length} · 동선 ${Object.keys(getPlan()).length}/3명</p><p class="hint" id="diag" style="color:var(--hold)"></p></div>
   <div class="card"><h4>기기 데이터</h4><p class="hint">전송 대기 ${QUEUE.length}건 · 마지막 동기화 ${esc(md(LS.get('lastSync', '')) || '-')}</p><div class="btns"><button class="btn" id="dSync">지금 동기화</button><button class="btn" id="dGeo">지점 위치 다시 찾기</button></div><button class="btn danger block" style="margin-top:8px" id="dReset">이 기기 데이터 초기화</button></div>`;
   $('#mMe').onclick = onboard;
   $('#mXlsx').onclick = exportXlsx;
