@@ -21,7 +21,7 @@ LAYOUT: 상단 바 · 전체화면 지도/목록 · 하단 탭. 조사 화면은
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.5 Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow:hidden}
 button,input,select,textarea{font:inherit;color:inherit}
-svg:not(#map svg){width:22px;height:22px;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:currentColor}
+svg:where(:not(#map svg)){width:22px;height:22px;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:currentColor}
 #app{display:grid;grid-template-rows:auto 1fr auto;height:100dvh}
 .top{background:var(--g);color:#fff;padding:calc(8px + var(--st)) 14px 8px;display:flex;align-items:center;gap:10px}
 .brand{flex:1;display:flex;flex-direction:column;line-height:1.25}.brand b{font-size:15px}.who{font-size:12.5px;color:var(--lime)}
@@ -101,7 +101,7 @@ a{color:var(--g)}
 .me{width:18px;height:18px;border-radius:50%;background:#2563eb;border:3px solid #fff;box-shadow:0 0 0 2px #2563eb66,0 1px 4px #0006;transform:translate(-50%,-50%)}
 .mate{transform:translate(-50%,-50%);background:#111c;color:#fff;font:700 11.5px Pretendard,sans-serif;padding:3px 7px;border-radius:99px;white-space:nowrap}
 /* survey */
-.survey{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;grid-template-rows:auto auto 1fr auto;height:100dvh}
+.survey{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;grid-template-rows:auto auto auto 1fr auto;height:100dvh}
 .shead{background:var(--g);color:#fff;display:flex;align-items:center;gap:6px;padding:calc(6px + var(--st)) 10px 6px}
 .back{border:0;background:none;color:#fff;width:44px;height:44px;display:grid;place-items:center}.back svg{fill:none}
 .stitle{flex:1;display:flex;flex-direction:column;line-height:1.25}.stitle b{font-size:16px}.stitle small{font-size:12.5px;color:var(--lime)}
@@ -117,6 +117,7 @@ a{color:var(--g)}
 .q-card.ans{border-color:#b6d9c9}.q-card.na{opacity:.6}
 .q-top{display:flex;gap:8px;align-items:baseline}.q-top code{font:800 13px Pretendard;color:var(--g);background:#e6efed;padding:2px 6px;border-radius:6px;white-space:nowrap}
 .q-top b{font-size:16px;flex:1}
+.brief{margin:6px 0 2px;font-size:14px;line-height:1.45;color:#26332f;background:#f2f6f5;border-radius:9px;padding:6px 9px}.brief span{display:inline-block;font-size:11.5px;font-weight:800;color:#fff;background:var(--g2);border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:1px}.brief b{color:var(--g);font-weight:800}
 .crit{font-size:13.5px;color:#41514d;white-space:pre-line;margin:6px 0 2px}
 .only{font-size:12.5px;color:#8a5300;background:#fff6e0;border-radius:8px;padding:4px 8px;margin:6px 0 0;white-space:pre-line}
 .opts{display:grid;gap:6px;margin-top:9px}
@@ -152,6 +153,12 @@ a{color:var(--g)}
 .pickrow{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.pickrow:last-of-type{border-bottom:0}
 .pickrow b{display:block;font-size:15px}.pickrow small{display:block;color:var(--mut);font-size:12px}.pickbtn{grid-column:1/-1;display:flex;gap:6px}
 .seg button.sug{border-color:#9cc5bb;background:#f3faf8}
+.qadd{display:flex;gap:6px;overflow-x:auto;align-items:center;padding:7px 10px;background:#f3faf8;border-bottom:1px solid #cfe0dc;scrollbar-width:none}
+.qadd b{flex:none;font-size:13px;color:var(--g)}.qadd button{flex:none;border:1.5px solid #9cc5bb;background:#fff;color:var(--g);border-radius:99px;min-height:38px;padding:5px 12px;font-weight:800;font-size:14px;white-space:nowrap}
+.conds{background:#fff8e8;border:1px solid #f1dca6;border-radius:12px;padding:6px 10px;margin-bottom:10px}
+.condrow{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #ecd9a8}.condrow:last-child{border-bottom:0}
+.condrow>span:first-child{font-weight:700;font-size:14.5px}.condrow small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+.condrow .seg{flex:none}.condrow .seg button{min-height:38px;padding:4px 12px}
 .sfoot{display:flex;gap:8px;align-items:center;padding:8px 10px calc(8px + var(--sb));background:#fff;border-top:1px solid var(--line)}
 .sprog{flex:1;font-size:13px;color:var(--mut);line-height:1.3}
 .sprog b{color:var(--ink);font-size:15px}
@@ -232,6 +239,7 @@ a{color:var(--g)}
     <span id="sSaved" class="saved"></span>
   </header>
   <div class="secnav" id="secNav"></div>
+  <div class="qadd" id="qAdd" hidden></div>
   <div class="sbody" id="sBody"></div>
   <button class="sfac" id="sFac" aria-label="시설 추가">＋시설</button>
   <button class="scam" id="sCam" aria-label="사진 촬영"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span id="sCamN">0</span></button>
@@ -259,7 +267,7 @@ const CONFIG = {
 };
 /* ========================================================================================== */
 
-const APP_VER = '2026-12-01 v3';
+const APP_VER = '2026-12-01 v5';
 window.addEventListener('error', ev => { const m = document.getElementById('mapmsg'); const t = '오류: ' + (ev.message || '') + ' (' + (ev.lineno || '') + ')'; console.error(t); const d = document.getElementById('diag'); if (d) d.textContent = t; });
 const DATA = JSON.parse(document.getElementById('DATA').textContent);
 const P = DATA.points, F = DATA.forms;
@@ -435,9 +443,9 @@ const CAT = (() => {
 const CATK = Object.fromEntries(CAT.map(d => [d.key, d]));
 const CORE = {stop: ['stop:6'], road: ['road:1.1'], overpass: ['ov:1.6'], station: [], bus: CAT.filter(d => d.grp === '교통수단').map(d => d.key)};
 const SUGGEST = {
-  road: ['road:1.2', 'road:cross', 'road:1.4', 'road:1.5', 'ov:1.6', 'st:2.4', 'st:2.3', 'st:2.6'],
+  road: ['road:cross', 'road:1.2', 'road:1.4', 'road:1.5', 'st:2.4', 'ov:1.6', 'st:2.3', 'st:2.6'],
   stop: ['road:cross', 'road:1.4', 'road:1.2'],
-  overpass: ['st:2.4', 'st:2.3', 'st:2.6', 'st:2.5', 'st:4.1', 'road:cross'],
+  overpass: ['st:2.4', 'st:2.3', 'st:2.6', 'st:2.5', 'road:cross', 'road:1.4'],
   station: CAT.filter(d => d.key.startsWith('st:')).map(d => d.key), bus: []};
 function defOf(rec, key) { const d = CATK[key]; if (!d) return null; return (CORE[rec.type] || []).includes(key) ? Object.assign({}, d, {repeat: null}) : d; }
 function secsOf(rec) {
@@ -453,10 +461,55 @@ function newRec(p) {
   return rec;
 }
 function mkInst(s, n) { return {iid: n ? uid() : 'main', label: n ? s.repeat + ' ' + n : s.title, a: {}, memo: ''}; }
-function itemNA(rec, item) {
+/* 조건부 항목: 개소마다 '예/아니오' 한 번으로 관련 항목을 보이거나 숨김 (점수는 지우지 않고 보관) */
+const byCode = c => it => it.code === c, byName = re => it => re.test(it.name);
+const CONDQ = {
+  '안내방송이 제공되는 경우만 체크': {q: '자동안내방송이 나오나요?', by: byCode('1.1.1')},
+  '전자문자안내판이 설치되는 경우만 체크': {q: '전자문자안내판이 있나요?', by: byCode('1.2.1')},
+  '목적지표시가 설치되는 경우만 체크': {q: '목적지 표시가 있나요?', by: byCode('1.3.1')},
+  '교통약자용좌석이 설치된 경우만 체크': {q: '교통약자용 좌석이 있나요?', by: byCode('1.5.1')},
+  '휠체어전용공간이 설치된 경우만 체크': {q: '휠체어 전용공간이 있나요?', by: byCode('1.5.5')},
+  '장애인전용주차장이 설치 경우만 해당': {q: '장애인전용주차구역이 있나요?', by: byCode('1.2.1')},
+  '손잡이가 설치되어 있는 경우만 체크': {q: '손잡이가 있나요?', by: byName(/^손잡이 높이/)},
+  '내부크기 1.4×1.4m 이하인 경우만 체크': {q: '엘리베이터 내부가 1.4×1.4m 이하인가요?'},
+  '점자블록이 설치시에만 체크': {q: '점자블록이 있나요?', by: byCode('4.1.1')},
+  '교통약자 매표소 설치시에만 체크': {q: '교통약자 매표소가 있나요?', by: byCode('5.1.1')},
+  '자동개폐식 개찰구 설치시에만 체크': {q: '자동개폐식 개찰구가 있나요?', by: byCode('5.3.1')},
+  '임산부휴게시설이 설치된 경우만 체크': {q: '임산부 휴게시설이 있나요?', by: byCode('5.6.1')},
+  '임산부휴게시설에 기저귀교환대 및 세면대가 설치된 경우만 체크': {q: '기저귀교환대·세면대가 있나요?', by: byCode('5.6.3')},
+  '수동식 음향신호기 해당': {q: '수동식(버튼식) 음향신호기인가요?'},
+  '간선도로, 어린이 보호구역, 보행우선구역의 횡단보도 해당': {q: '간선도로·어린이보호구역·보행우선구역의 횡단보도인가요?'}};
+const ITEMS = {}; setTimeout(() => CAT.forEach(d => secItems(d).forEach(it => ITEMS[it.id] = it)));
+function condOf(I, only) {
+  const c = CONDQ[only]; if (!c) return undefined;
+  if (I.c && I.c[only] != null) return {v: I.c[only], auto: false};
+  if (c.by) { for (const [id, a] of Object.entries(I.a || {})) { const it = ITEMS[id]; if (it && a && a.s != null && a.s > 0 && c.by(it) && !it.only) return {v: a.s !== 1, auto: true, from: it.name}; } }
+  return undefined;
+}
+function doorOf(I) { const id = I.a && I.a['_pick_2.1.1']; return id ? /자동문/.test(id) : null; }
+function itemNA(rec, item, I) {
   if (item.cond && /쉘터/.test(item.cond) && rec.meta.shelter && rec.meta.shelter !== '쉘터형') return true;
   if (item.group === '저상버스' && rec.meta.low === '일반버스') return true;
+  if (I && item.only) {
+    if (/^자동문 설치시에만/.test(item.only)) { const d = doorOf(I); if (d === false) return true; }
+    if (/^자동문 해당되지 않음/.test(item.only)) { if (doorOf(I) === true) return true; }
+    const c = condOf(I, item.only); if (c && c.v === false) return true;
+  }
   return false;
+}
+function briefCrit(t) {
+  const lines = String(t || '').split('\n').map(x => x.trim()).filter(Boolean);
+  const core = lines.filter(x => !/^※|^\(예/.test(x));
+  let txt = (core.length ? core : lines).join(' ').replace(/\s+/g, ' ').trim();
+  const more = txt.length > 90 || lines.length > core.length;
+  if (txt.length > 90) txt = txt.slice(0, 88) + '…';
+  const html = esc(txt).replace(/(\d+(?:\.\d+)?\s*(?:[×x~\-]\s*\d+(?:\.\d+)?\s*)?(?:m|cm|㎝|mm|%|초|인승|도|°|개|분의\s*\d+)?|\d+\s*\/\s*\d+)(\s*(?:이상|이하|이내|미만|초과|내외|안팎|안팍))?/g, '<b>$1$2</b>');
+  return {html, more};
+}
+function condBox(rec, s, I, items) {
+  const qs = [...new Set(items.map(it => it.only).filter(o => CONDQ[o]))]; if (!qs.length) return '';
+  return `<div class="conds">${qs.map(o => { const c = condOf(I, o); const n = items.filter(it => it.only === o).length; const v = c ? c.v : null;
+    return `<div class="condrow"><span>${esc(CONDQ[o].q)}<small>${c && c.auto ? `자동 판단: ${esc(c.from)} ${v ? '있음' : '미설치'}` : `관련 항목 ${n}개`}${v === false ? ' → 비해당' : ''}</small></span><span class="seg"><button data-cond="${s.key}|${I.iid}|${esc(o)}|1" class="${v === true ? 'on' : ''}">예</button><button data-cond="${s.key}|${I.iid}|${esc(o)}|0" class="${v === false ? 'on' : ''}">아니오</button></span></div>`; }).join('')}</div>`;
 }
 function summarize(rec) {
   let total = 0, ans = 0, sum = 0, cnt = 0, low = 0;
@@ -472,7 +525,7 @@ function summarize(rec) {
           const hit = items.find(x => x.pick === it.pick && I.a[x.id] && I.a[x.id].s != null);
           a = hit && I.a[hit.id];
         } else {
-          if (itemNA(rec, it)) return;
+          if (itemNA(rec, it, I)) return;
           a = I.a[it.id];
         }
         total++;
@@ -945,7 +998,12 @@ function renderSurvey() {
   if (rec.type === 'road' && ROADSTOPS[rec.id]) h += `<p class="only">이 구간 안의 조사대상 정류장: ${ROADSTOPS[rec.id].map(x => esc(byId[x].no + '. ' + byId[x].name)).join(', ')} — 정류장 평가는 각 정류장 지점에서 따로 입력하세요.</p>`;
   h += `<div class="q-tools"><button class="tool" data-gps="rec">${icoPin}현재 위치 기록</button>${camBtns('basic', 'main', '_overview', '전경')}</div>${thumbs('basic', 'main', '_overview')}`;
   h += `<textarea class="memo" data-recmemo placeholder="지점 전체 메모 (특이사항, 공사중, 접근불가 등)">${esc(rec.memo || '')}</textarea></div></div>`;
-  if (rec.type !== 'bus') { nav += `<button data-go="s-pick">평가 시설</button>`; h += pickHTML(rec); }
+  if (rec.type === 'station') { nav += `<button data-go="s-pick">평가 시설</button>`; h += pickHTML(rec); }
+  const qa = $('#qAdd');
+  if (rec.type === 'road' || rec.type === 'stop' || rec.type === 'overpass') {
+    qa.hidden = false;
+    qa.innerHTML = `<b>＋ 바로 추가</b>${(SUGGEST[rec.type] || []).map(k => { const S = rec.secs[k]; const n = S && !S.na ? S.inst.length : 0; return `<button data-has="${k}">${esc(CATK[k].repeat || CATK[k].title)}${n ? ' ' + n : ''}</button>`; }).join('')}<button data-morefac="1">기타…</button>`;
+  } else qa.hidden = true;
   FORM.forEach(s => {
     const S = rec.secs[s.key];
     if (s.special === 'seg') { nav += `<button data-go="s-seg">구간거리</button>`; h += segHTML(rec, p); return; }
@@ -956,6 +1014,7 @@ function renderSurvey() {
     if (!S.na) {
       S.inst.forEach((I, n) => {
         h += s.repeat ? `<div class="inst"><div class="insthead"><input data-ilabel="${s.key}~${I.iid}" value="${esc(I.label)}"><button class="tool" data-gps="${s.key}~${I.iid}">${icoPin}${I.gps ? '위치✓' : '위치'}</button><button class="tool" data-idel="${s.key}~${I.iid}">삭제</button></div>` : '';
+        h += condBox(rec, s, I, secItems(s));
         if (s.groups) s.groups.forEach(g => { h += `<h4 style="margin:6px 2px 6px;color:var(--g2)">${esc(g.title)}</h4>` + itemsHTML(rec, s, I, g.items); });
         else h += itemsHTML(rec, s, I, s.items);
         if (s.repeat) h += `<textarea class="memo" data-imemo="${s.key}~${I.iid}" placeholder="${esc(I.label)} 메모">${esc(I.memo || '')}</textarea></div>`;
@@ -1021,7 +1080,8 @@ function itemsHTML(rec, s, I, items) {
       h += `<div class="q-card ${I.a[chosen.id] && I.a[chosen.id].s != null ? 'ans' : ''}"><div class="q-top"><code>${esc(it.code)}</code><b>${esc(it.name.split(' · ')[0])}</b></div><p class="only">${it.code === '2.1.1' ? '주로 출입하는 문 형태 하나만 선택해 평가' : '해당하는 설치 위치를 선택해 평가'}</p><div class="seg" style="margin-top:8px">${alts.map(x => `<button data-pick="${s.key}|${I.iid}|${it.pick}|${esc(x.id)}" class="${x === chosen ? 'on' : ''}">${esc(x.name.split(' · ')[1])}</button>`).join('')}</div>` + qBody(rec, s, I, chosen) + `</div>`;
       return;
     }
-    const na = itemNA(rec, it);
+    const na = itemNA(rec, it, I);
+    if (na && it.only) return;
     const a = I.a[it.id] || {};
     h += `<div class="q-card ${na || a.s === 0 ? 'na' : a.s != null ? 'ans' : ''}"><div class="q-top"><code>${esc(it.code)}</code><b>${esc((it.group ? '[' + it.group + '] ' : '') + it.name)}</b></div>`;
     if (na) { h += `<p class="only">자동 해당없음 (${esc(it.cond || it.group)})</p></div>`; return; }
@@ -1032,7 +1092,8 @@ function itemsHTML(rec, s, I, items) {
 function qBody(rec, s, I, it) {
   const a = I.a[it.id] || {};
   const sc = a.alt && it.alt ? it.alt.s : it.s;
-  let h = `<details${a.s == null ? '' : ''}><summary class="hint">평가기준 보기</summary><p class="crit">${esc(it.crit)}</p></details>`;
+  const br = briefCrit(it.crit);
+  let h = `<p class="brief"><span>기준</span>${br.html}</p>` + (br.more ? `<details><summary class="hint">기준 전체 보기</summary><p class="crit">${esc(it.crit)}</p></details>` : '');
   if (it.cond) h += `<p class="only">${esc(it.cond)}</p>`;
   else if (it.only) h += `<p class="only">※ ${esc(it.only)}</p>`;
   if (it.alt) h += `<div class="q-tools"><button class="tool ${a.alt ? 'on' : ''}" data-alt="${s.key}|${I.iid}|${esc(it.id)}">완화기준 적용 (구 건축물)</button></div>${a.alt ? `<p class="only">${esc(it.alt.cond)}</p>` : ''}`;
@@ -1054,7 +1115,7 @@ function segHTML(rec, p) {
 function secDone(rec, s) {
   const S = rec.secs[s.key]; if (!S || S.na) return {a: 0, t: 0};
   let a = 0, t = 0; const items = secItems(s);
-  S.inst.forEach(I => { const pk = {}; items.forEach(it => { if (it.pick) { if (pk[it.pick]) return; pk[it.pick] = 1; t++; if (items.some(x => x.pick === it.pick && I.a[x.id] && I.a[x.id].s != null)) a++; return; } if (itemNA(rec, it)) return; t++; if (I.a[it.id] && I.a[it.id].s != null) a++; }); });
+  S.inst.forEach(I => { const pk = {}; items.forEach(it => { if (it.pick) { if (pk[it.pick]) return; pk[it.pick] = 1; t++; if (items.some(x => x.pick === it.pick && I.a[x.id] && I.a[x.id].s != null)) a++; return; } if (itemNA(rec, it, I)) return; t++; if (I.a[it.id] && I.a[it.id].s != null) a++; }); });
   return {a, t};
 }
 function renderSProg() {
@@ -1082,6 +1143,7 @@ $('#survey').addEventListener('click', e => {
   if (d.alt) { const [sk, iid, id] = d.alt.split('|'); const I = inst(sk, iid); const a = I.a[id] = I.a[id] || {}; a.alt = !a.alt; touch(); renderKeep(); return; }
   if (d.memot) { const box = document.querySelector(`[data-memobox="${CSS.escape(d.memot)}"]`); box.hidden = !box.hidden; if (!box.hidden) box.querySelector('textarea').focus(); return; }
   if (d.meta) { REC.meta[d.meta] = REC.meta[d.meta] === d.v ? '' : d.v; touch(); renderKeep(); return; }
+  if (d.cond) { const [sk, iid, o, v] = d.cond.split('|'); const I = inst(sk, iid); I.c = I.c || {}; const nv = v === '1'; if (I.c[o] === nv) delete I.c[o]; else I.c[o] = nv; touch(); renderKeep(); return; }
   if (d.has) return addFacility(d.has);
   if (d.none) { REC.secs[d.none] = {na: true, inst: []}; touch(); renderKeep(); return; }
   if (d.unset) { delete REC.secs[d.unset]; touch(); renderKeep(); return; }
@@ -1109,7 +1171,7 @@ $('#sDone').onclick = () => {
   const s = summarize(REC); const miss = s.total - s.ans;
   const go = () => { REC.status = 'done'; REC.completed = now(); saveRec(REC, '조사 완료'); renderSProg(); toast('완료 처리했습니다. 모든 조사원에게 공유됩니다'); $('#survey').hidden = true; REC = null; renderAll(); };
   const noPhoto = !REC.photos.length;
-  const und = (SUGGEST[REC.type] || []).filter(k => !REC.secs[k]).map(k => CATK[k].title);
+  const und = REC.type === 'station' ? (SUGGEST[REC.type] || []).filter(k => !REC.secs[k]).map(k => CATK[k].title) : [];
   if (miss > 0 || noPhoto || und.length) ask('완료 처리할까요?', `${miss > 0 ? `아직 응답하지 않은 항목이 ${miss}개 있습니다. ` : ''}${und.length ? `있음/없음을 정하지 않은 시설: ${und.join(', ')}. ` : ''}${noPhoto ? '촬영한 사진이 없습니다.' : ''}`, '그래도 완료', go, '계속 입력'); else go();
 };
 $('#sHold').onclick = () => {
@@ -1227,10 +1289,10 @@ async function exportXlsx() {
         SS.inst.forEach(I => {
           (sec.groups || [{title: '', items: sec.items}]).forEach(g => g.items.forEach(it => {
             if (it.pick && !(I.a[it.id] && I.a[it.id].s != null)) return;
-            const a = I.a[it.id] || {}; const na = itemNA(r, it);
+            const a = I.a[it.id] || {}; const na = itemNA(r, it, I);
             const sv = na ? 0 : a.s; const txt = sv > 0 ? ((a.alt && it.alt ? it.alt.s : it.s)[4 - sv] || '') : '';
             const phs = r.photos.filter(x => x.sec === sec.key && x.iid === I.iid && x.item === it.id);
-            S2.push({'지점ID': id, '지점명': p.name, '유형': TL[p.type], '담당': p.team, '시설분류': sec.grp, '구분': sec.title + (g.title ? ' > ' + g.title : ''), '개소': I.label, '항목코드': it.code, '항목명': (it.group ? '[' + it.group + '] ' : '') + it.name, '점수': sv > 0 ? sv : '', '등급': sv > 0 ? GR[sv] : sv === 0 ? '해당없음' : '미응답', '판정내용': txt, '완화기준': a.alt ? 'Y' : '', '측정·메모': a.memo || '', '사진수': phs.length, '사진링크': phs.filter(x => x.fid).map(x => 'https://drive.google.com/file/d/' + x.fid).join(' '), '개소 위도': I.gps ? I.gps.lat : '', '개소 경도': I.gps ? I.gps.lng : '', '조사자': r.by});
+            S2.push({'지점ID': id, '지점명': p.name, '유형': TL[p.type], '담당': p.team, '시설분류': sec.grp, '구분': sec.title + (g.title ? ' > ' + g.title : ''), '개소': I.label, '항목코드': it.code, '항목명': (it.group ? '[' + it.group + '] ' : '') + it.name, '점수': sv > 0 ? sv : '', '등급': sv > 0 ? GR[sv] : sv === 0 ? '비해당' : '미응답', '판정내용': txt, '완화기준': a.alt ? 'Y' : '', '측정·메모': a.memo || '', '사진수': phs.length, '사진링크': phs.filter(x => x.fid).map(x => 'https://drive.google.com/file/d/' + x.fid).join(' '), '개소 위도': I.gps ? I.gps.lat : '', '개소 경도': I.gps ? I.gps.lng : '', '조사자': r.by});
             if (sv > 0) { const k = sec.grp + '|' + sec.title + (g.title ? ' > ' + g.title : '') + '|' + it.code + '|' + it.name; const A = agg[k] = agg[k] || {n: 0, sum: 0, c: {4: 0, 3: 0, 2: 0, 1: 0}}; A.n++; A.sum += sv; A.c[sv]++; }
           }));
         });
